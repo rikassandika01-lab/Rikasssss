@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perpustakaan SMK Negeri 1 Gedong Tataan</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+}
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    background: #2a5298;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e3c72;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+img {
+    width: 60px;
+    height: auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📚 Aplikasi Perpustakaan</h1>
+
+    <h3>Input Data Buku</h3>
+    <input type="text" id="judul" placeholder="Judul Buku">
+    <input type="text" id="penerbit" placeholder="Nama Penerbit">
+    <input type="number" id="tahun" placeholder="Tahun">
+    <input type="number" id="stok" placeholder="Stok">
+    <input type="file" id="sampul">
+
+    <button onclick="tambahBuku()">Tambah Buku</button>
+
+    <h3>Laporan Buku</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Sampul</th>
+                <th>Judul</th>
+                <th>Penerbit</th>
+                <th>Tahun</th>
+                <th>Stok</th>
+            </tr>
+        </thead>
+        <tbody id="dataBuku"></tbody>
+    </table>
+</div>
+
+<script>
+let no = 1;
+
+function tambahBuku() {
+    let judul = document.getElementById("judul").value;
+    let penerbit = document.getElementById("penerbit").value;
+    let tahun = document.getElementById("tahun").value;
+    let stok = document.getElementById("stok").value;
+    let sampul = document.getElementById("sampul").files[0];
+
+    if (!judul || !penerbit || !tahun || !stok || !sampul) {
+        alert("Harap isi semua data!");
+        return;
+    }
+
+    let reader = new FileReader();
+    reader.onload = function(e) {
+        let tabel = document.getElementById("dataBuku");
+
+        let row = tabel.insertRow();
+        row.innerHTML = `
+            <td>${no++}</td>
+            <td><img src="${e.target.result}"></td>
+            <td>${judul}</td>
+            <td>${penerbit}</td>
+            <td>${tahun}</td>
+            <td>${stok}</td>
+        `;
+    }
+
+    reader.readAsDataURL(sampul);
+
+    // Reset form
+    document.getElementById("judul").value = "";
+    document.getElementById("penerbit").value = "";
+    document.getElementById("tahun").value = "";
+    document.getElementById("stok").value = "";
+    document.getElementById("sampul").value = "";
+}
+</script>
+
+</body>
+</html>
